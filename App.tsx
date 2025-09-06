@@ -29,6 +29,7 @@ function AppContent() {
   return (
     <View style={styles.container}>
       <NewAppScreen
+        
         templateFileName="App.tsx"
         safeAreaInsets={safeAreaInsets}
       />
