@@ -11,8 +11,7 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
-import Homepage from "./src/screens/Homepage"
-import Login from "./src/screens/Login"
+import Navigator from './src/stacks/Navigator';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -34,7 +33,7 @@ const AppContent = () => {
       paddingTop: insets.top,
       paddingBottom: insets.bottom
     }}>
-     <Homepage/>
+    <Navigator/>
     </View>
   )
 }

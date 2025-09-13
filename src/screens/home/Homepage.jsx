@@ -1,7 +1,8 @@
 import { ScrollView } from 'react-native'
-import List from '../components/homepage/List'
-import Categories from '../components/homepage/Categories'
-import Banner from '../components/homepage/Banner'
+import List from '../../components/homepage/List'
+import Categories from '../../components/homepage/Categories'
+import Banner from '../../components/homepage/Banner'
+import { Link } from '@react-navigation/native'
 
 const Homepage = () => {
     const techProducts = [
@@ -41,6 +42,8 @@ const Homepage = () => {
     return (
         <ScrollView className='flex-1'>
             <Banner/>
+
+            <Link screen="DiscountedItemsScreen" className='underline ml-4 mb-4'>See discounted products</Link>
 
             <Categories />
 
