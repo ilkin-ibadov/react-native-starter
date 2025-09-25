@@ -2,17 +2,53 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import AuthStack from './AuthStack';
 import TabStack from './TabStack';
+import { useMMKVBoolean } from 'react-native-mmkv';
 
 const Stack = createNativeStackNavigator();
 
 const Navigator = () => {
-    const isAuthenticated = true;
+    const [isAuthenticated, setIsAuthenticated] = useMMKVBoolean('authToken');
+
+    const linking = {
+        prefixes: ['demoapp://'],
+        config: {
+            screens: {
+                Tab: {
+                    path: 'tab',
+                    initialRouteName: 'Home',
+                    screens: {
+                        Home: {
+                            path: 'home',
+                            initialRouteName: 'HomeScreen',
+                            screens: {
+                                HomeScreen: {
+                                    path: 'main',
+                                },
+                                DetailsScreen: {
+                                    path: 'details/:itemId?',
+                                },
+                            },
+                        },
+                        Profile: {
+                            path: 'profile',
+                            initialRouteName: 'ProfileScreen',
+                            screens: {
+                                ProfileScreen: {
+                                    path: 'main',
+                                },
+                            },
+                        },
+                    }
+
+                }
+            },
+        },
+    };
 
     return (
-        <NavigationContainer>
+        <NavigationContainer linking={linking}>
             <Stack.Navigator screenOptions={{ headerShown: false }} >
-                {isAuthenticated ? <Stack.Screen name="Tab" component={TabStack} /> :
-                    <Stack.Screen name="Auth" component={AuthStack} />}
+                {isAuthenticated ? <Stack.Screen name="Tab" component={TabStack} /> : <Stack.Screen name="Auth" component={AuthStack} />}
             </Stack.Navigator>
         </NavigationContainer>
     )

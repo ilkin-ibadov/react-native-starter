@@ -1,15 +1,29 @@
 import { ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { useState } from 'react'
+import { useMMKVBoolean, useMMKVString } from 'react-native-mmkv';
+import {setToken, setRefreshToken} from '../utils/store.js';
+import axios from 'axios';
 
 const Login = () => {
     const [formdata, setFormdata] = useState({})
     const [showPassword, setShowPassword] = useState(false)
+    const [isAuthenticated, setIsAuthenticated] = useMMKVBoolean('isAuthenticated');
 
     const handleInput = (text, type) => {
         setFormdata(prevState => ({
             ...prevState,
             [type]: text
         }))
+    }
+
+    const handleLogin = async () => {
+        try {
+            const { data } = await axios.post('https://lvn-invoicer-api.runasp.net/api/user/login', formdata);
+            setToken(data.accessToken)
+            setRefreshToken(data.refreshToken)
+        } catch (error) {
+            console.error('Login error:', error);
+        }
     }
 
     return (
@@ -35,7 +49,7 @@ const Login = () => {
             </View>
 
             <TouchableOpacity className='w-full' onPress={() => {
-                console.log(formdata)
+                handleLogin()
             }} style={{ backgroundColor: 'blue', paddingHorizontal: 20, paddingVertical: 10, marginTop: 20 }}>
                 <Text style={{ color: 'white', fontSize: 20, fontWeight: '500', textAlign: 'center' }}>
                     Submit

@@ -1,10 +1,22 @@
-import { Text, View } from 'react-native'
+import { ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { useMMKVBoolean } from 'react-native-mmkv';
+import StyledView from '../components/StyledView';
 
 const Profile = () => {
+  const [isAuthenticated, setIsAuthenticated] = useMMKVBoolean('isAuthenticated');
+
   return (
-    <View className="flex-1 justify-center items-center">
-      <Text>Profile</Text>
-    </View>
+    <StyledView>
+      <View className={`justify-center items-center`}>
+        <TouchableOpacity className='w-full bg-red-600 px-5 py-2.5 mt-5' onPress={() => {
+          setIsAuthenticated(false);
+        }}>
+          <Text className='text-white text-xl font-medium text-center'>
+            Logout
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </StyledView>
   )
 }
 
