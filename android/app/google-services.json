@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "421710503513",
+    "project_id": "demoapp-a5f1e",
+    "storage_bucket": "demoapp-a5f1e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:421710503513:android:b59075c340933956d91b48",
+        "android_client_info": {
+          "package_name": "com.demoapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBKjs6x9CKA3vPOC74v3NfzLPWksb1nl9k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

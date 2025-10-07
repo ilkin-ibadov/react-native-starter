@@ -1,18 +1,19 @@
-import { Text, View, FlatList, Image, TouchableOpacity } from 'react-native'
+import { Text, View, FlatList, TouchableOpacity } from 'react-native'
 import { useNavigation } from '@react-navigation/native';
 import StyledText from '../StyledText';
+import FastImage from 'react-native-fast-image'
 
 const List = ({ data, title }) => {
     const navigation = useNavigation();
 
     return (
         <>
-            <StyledText value={title} className='text-2xl font-semibold ml-4 mb-2 mt-5' />
+            <StyledText value={title} className='text-2xl !font-poppins-bold ml-4 mb-2 mt-5' />
             <FlatList
                 ListEmptyComponent={() => <View>
                     <Text className='text-center mt-5'>No products found</Text>
                 </View>} showsHorizontalScrollIndicator={false} contentContainerClassName="gap-4 px-4" horizontal data={data} renderItem={({ item }) => <TouchableOpacity onPress={() => { navigation.navigate("DetailsScreen", { itemId: item.id }) }} key={item.id} className='w-[200px] border-[1px] border-zinc-300 rounded-lg overflow-hidden'>
-                    <Image source={{ uri: item.image }} className='h-[150px] w-full object-scale-down' />
+                    <FastImage resizeMode='contain' source={{ uri: item.image }} style={{ width: 200, height: 200 }} />
                     <View className='p-2'>
                         <StyledText value={item.title} className='text-base font-semibold' />
                         <Text className='mt-1 text-zinc-500 text-sm'>${item.price}</Text>

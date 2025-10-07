@@ -48,7 +48,7 @@ const Navigator = () => {
     return (
         <NavigationContainer linking={linking}>
             <Stack.Navigator screenOptions={{ headerShown: false }} >
-                {isAuthenticated ? <Stack.Screen name="Tab" component={TabStack} /> : <Stack.Screen name="Auth" component={AuthStack} />}
+                {true ? <Stack.Screen name="Tab" component={TabStack} /> : <Stack.Screen name="Auth" component={AuthStack} />}
             </Stack.Navigator>
         </NavigationContainer>
     )

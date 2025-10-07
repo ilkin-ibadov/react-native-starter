@@ -1,28 +1,12 @@
-import { ScrollView, TouchableOpacity, Text } from 'react-native'
+import { ScrollView } from 'react-native'
 import List from '../../components/homepage/List'
 import Categories from '../../components/homepage/Categories'
 import Banner from '../../components/homepage/Banner'
 import { Link } from '@react-navigation/native'
 import StyledView from '../../components/StyledView'
 import DarkModeToggle from '../../components/DarkModeToggle'
-import api from '../../utils/axios.js'
-import { useEffect } from 'react'
 
 const Homepage = () => {
-
-  const getUserData = async () => {
-    try {
-      const { data } = await api.get('/user/user-data');
-      console.log(data)
-    } catch (error) {
-      console.error('Error fetching user data:', error);
-    }
-  }
-
-  useEffect(() => {
-    getUserData()
-  }, [])
-
 
   const techProducts = [
     {

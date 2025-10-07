@@ -1,5 +1,6 @@
-import { Image, ScrollView, Text, View } from 'react-native'
+import { ScrollView, Text, View } from 'react-native'
 import { useRoute } from '@react-navigation/native'
+import FastImage from 'react-native-fast-image'
 
 const Details = () => {
   const products = [
@@ -45,8 +46,7 @@ const Details = () => {
   return (
     item ? (
       <ScrollView className='flex-1 p-4'>
-        <Image resizeMode='contain' className='w-full h-[250px] rounded-lg bg-zinc-200' source={{ uri: item.image }} />
-
+        <FastImage resizeMode='contain' style={{height: 250, width: 'auto', backgroundColor: 'lightgrey'}} source={{ uri: item.image }} />
         <Text className='font-semibold text-2xl mt-3'>{item.title}</Text>
         <View className='flex-row gap-3 mt-2'>
           <Text className='bg-yellow-500 p-3 font-semibold rounded-lg'>${item.price}</Text>

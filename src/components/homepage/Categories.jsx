@@ -1,4 +1,5 @@
-import { Text, FlatList, TouchableOpacity } from 'react-native'
+import { FlatList, TouchableOpacity } from 'react-native'
+import StyledText from '../StyledText'
 
 const Categories = () => {
     const categories = [
@@ -35,7 +36,7 @@ const Categories = () => {
     return (
         <FlatList showsHorizontalScrollIndicator={false} contentContainerClassName='gap-2 px-4' horizontal data={categories} renderItem={({ item }) =>
             <TouchableOpacity key={item.id} className='p-4 bg-gray-300 rounded-lg'>
-                <Text>{item.title}</Text>
+                <StyledText value={item.title} />
             </TouchableOpacity>} />
     )
 }

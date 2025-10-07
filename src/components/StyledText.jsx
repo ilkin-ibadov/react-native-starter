@@ -5,7 +5,7 @@ const StyledText = ({ className, value }) => {
     const [darkmode, setDarkmode] = useMMKVBoolean('darkmode');
 
     return (
-        <Text className={`${className} ${darkmode ? "text-white" : "text-black"}`}>{value}</Text>
+        <Text className={`font-poppins ${className} ${darkmode ? "text-white" : "text-black"}`}>{value}</Text>
     )
 }
 
