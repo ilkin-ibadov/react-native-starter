@@ -10,14 +10,14 @@ const LanguageSelect = () => {
     const [selectedLanguage, setSelectedLanguage] = useMMKVObject("selectedLanguage");
 
     useEffect(() => {
-        selectedLanguage && i18n.changeLanguage(selectedLanguage.value);
+    selectedLanguage ? i18n.changeLanguage(selectedLanguage.value) : i18n.changeLanguage("az")
     }, [selectedLanguage])
 
     return (
         <TouchableOpacity onPress={() => {
             setIsOpen(true);
         }} className='bg-white relative w-[100px] h-[30px] border-[1px] border-zinc-300 justify-center items-center rounded-md'>
-            <Text className='text-black font-medium'>{selectedLanguage.label}</Text>
+            <Text className='text-black font-medium'>{selectedLanguage?.label}</Text>
             {isOpen && <FlatList className='absolute -bottom-[80px]' contentContainerClassName='gap-3 bg-white p-4 rounded-md' data={languages} renderItem={({ item }) => <TouchableOpacity onPress={() => {
                 setSelectedLanguage(item);
                 setIsOpen(false);

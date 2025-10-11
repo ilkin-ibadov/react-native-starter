@@ -1,4 +1,4 @@
-package com.demoapp
+package com.starter
 
 import android.app.Application
 import com.facebook.react.PackageList

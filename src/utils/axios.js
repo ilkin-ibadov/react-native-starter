@@ -3,9 +3,10 @@ import axios from "axios";
 import { getToken, clearToken } from "./store.js";
 
 import { refreshToken } from "./auth.js";
+import { storage } from "./store.js";
 
 const api = axios.create({
-    baseURL: 'https://lvn-invoicer-api.runasp.net/api',
+    baseURL: 'https://jsonplaceholder.typicode.com/',
     timeout: 10000,
     headers: {
         'Content-Type': 'application/json',
@@ -13,6 +14,7 @@ const api = axios.create({
 })
 
 api.interceptors.request.use(
+    storage.set("loading", true),
     (config) => {
         const token = getToken();
         if (token) {
@@ -40,6 +42,7 @@ const processQueue = (error, token = null) => {
 }
 
 api.interceptors.response.use(
+    storage.set("loading", false),
     (response) => response,
     async (error) => {
         const originalRequest = error.config;

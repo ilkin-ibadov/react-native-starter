@@ -5,6 +5,8 @@ import Banner from '../../components/homepage/Banner'
 import { Link } from '@react-navigation/native'
 import StyledView from '../../components/StyledView'
 import DarkModeToggle from '../../components/DarkModeToggle'
+import api from "../../utils/axios"
+import { useEffect } from 'react'
 
 const Homepage = () => {
 
@@ -45,6 +47,19 @@ const Homepage = () => {
       type: 'other'
     },
   ]
+
+  const fetchData = async () => {
+    try {
+      const response = await api.get('/users');
+      console.log(response.data);
+    } catch (error) {
+      console.error('Error fetching data:', error);
+    }
+  }
+
+  useEffect(() => {
+    fetchData();
+  }, [])
 
   return (
     <StyledView>

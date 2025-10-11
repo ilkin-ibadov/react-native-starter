@@ -1,6 +1,7 @@
 import { ScrollView, Text, View } from 'react-native'
 import { useRoute } from '@react-navigation/native'
 import FastImage from 'react-native-fast-image'
+import Animated, { BounceInLeft, FadeInUp, FlipInXUp } from 'react-native-reanimated';
 
 const Details = () => {
   const products = [
@@ -44,20 +45,28 @@ const Details = () => {
   const item = products.find(product => product.id.toString() === itemId.toString());
 
   return (
-    item ? (
-      <ScrollView className='flex-1 p-4'>
-        <FastImage resizeMode='contain' style={{height: 250, width: 'auto', backgroundColor: 'lightgrey'}} source={{ uri: item.image }} />
-        <Text className='font-semibold text-2xl mt-3'>{item.title}</Text>
-        <View className='flex-row gap-3 mt-2'>
-          <Text className='bg-yellow-500 p-3 font-semibold rounded-lg'>${item.price}</Text>
-          <Text className='bg-zinc-500 p-3 font-semibold text-white rounded-lg'>{item.category}</Text>
-        </View>
-      </ScrollView>
-    ) : (
-      <View className='flex-1 justify-center items-center'>
-        <Text>Item not found.</Text>
-      </View>
-    )
+    <Animated.View
+     className='flex-1'
+     entering={FlipInXUp.duration(500)}
+     exiting={FadeInUp.duration(300)}
+    >
+      {
+        item ? (
+          <ScrollView className='flex-1 p-4'>
+            <FastImage resizeMode='contain' style={{ height: 250, width: 'auto', backgroundColor: 'lightgrey' }} source={{ uri: item.image }} />
+            <Text className='font-semibold text-2xl mt-3'>{item.title}</Text>
+            <View className='flex-row gap-3 mt-2'>
+              <Text className='bg-yellow-500 p-3 font-semibold rounded-lg'>${item.price}</Text>
+              <Text className='bg-zinc-500 p-3 font-semibold text-white rounded-lg'>{item.category}</Text>
+            </View>
+          </ScrollView>
+        ) : (
+          <View className='flex-1 justify-center items-center'>
+            <Text>Item not found.</Text>
+          </View>
+        )
+      }
+    </Animated.View>
   );
 }
 

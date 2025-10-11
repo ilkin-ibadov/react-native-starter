@@ -7,27 +7,30 @@
 
 import "./global.css"
 import "./src/locales/index"
-import { StatusBar, useColorScheme, View, Text } from 'react-native';
+import { StatusBar, useColorScheme, View } from 'react-native';
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 import Navigator from './src/stacks/Navigator';
-import { useEffect, useState } from "react";
-import { useMMKVObject } from 'react-native-mmkv'
+import { useEffect } from "react";
+import { useMMKVBoolean, useMMKVObject } from 'react-native-mmkv'
 import { useTranslation } from 'react-i18next'
-import messaging, { AuthorizationStatus } from '@react-native-firebase/messaging';
+import messaging from '@react-native-firebase/messaging';
 import notifee, { AndroidImportance } from '@notifee/react-native';
+import Loading from "./src/components/Loading"
+import Onboarding from "./src/components/Onboarding"
 
 function App() {
-  const [fcmToken, setFcmToken] = useState<string | null>(null);
+  const [isOnboardingCompleted, setIsOnboardingCompleted] = useMMKVBoolean('isOnboardingCompleted');
   const { i18n } = useTranslation();
   const isDarkMode = useColorScheme() === 'dark';
+  // @ts-ignore
   const [selectedLanguage, setSelectedLanguage] = useMMKVObject("selectedLanguage");
 
   useEffect(() => {
     // @ts-ignore
-    selectedLanguage.value && i18n.changeLanguage(selectedLanguage.value);
+    selectedLanguage ? i18n.changeLanguage(selectedLanguage.value) : i18n.changeLanguage("az")
   }, [selectedLanguage])
 
   useEffect(() => {
@@ -58,12 +61,13 @@ function App() {
   return (
     <SafeAreaProvider>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      {isOnboardingCompleted ? <AppContent /> : <Onboarding />}
     </SafeAreaProvider>
   );
 }
 
 const AppContent = () => {
+  const [loading, setLoading] = useMMKVBoolean("loading")
   const insets = useSafeAreaInsets()
 
   return (
@@ -71,7 +75,9 @@ const AppContent = () => {
       flex: 1,
       paddingTop: insets.top,
       paddingBottom: insets.bottom,
+      position: 'relative'
     }}>
+      {loading ? <Loading /> : null}
       <Navigator />
     </View>
   )
