@@ -6,7 +6,7 @@ import { refreshToken } from "./auth.js";
 import { storage } from "./store.js";
 
 const api = axios.create({
-    baseURL: 'https://jsonplaceholder.typicode.com/',
+    baseURL: 'https://ilkinibadov.com/api/v1',
     timeout: 10000,
     headers: {
         'Content-Type': 'application/json',
